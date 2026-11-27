@@ -262,6 +262,26 @@ h3 {
   cursor: pointer;
   font-family: inherit;
   font-size: 1rem;
+  display: block;
+  width: 100%;
+}
+#age-gate button.leave {
+  margin-top: 0.8rem;
+  background: #c0392b;
+  color: #ffffff;
+}
+.quote-box {
+  background: #ffffff;
+  width: 560px;
+  max-width: 100%;
+  margin: 1.5rem auto 0;
+  padding: 1.2rem 1.5rem;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.quote-box .quote {
+  margin: 0;
+  color: var(--text);
 }
 /* 回頂部按鈕（底部） */
 .back-to-top {
@@ -331,6 +351,7 @@ h3 {
     <h2 style="color:#f8f5f0; margin-bottom:1rem;">閱覽前的注意事項</h2>
     <p>本網站內容包含同性親密關係、性行為、自殺與自傷行為描寫。<br>請確認您已滿 18 歲再繼續閱讀。</p>
     <button onclick="document.getElementById('age-gate').style.display='none'">我已滿 18 歲，繼續</button>
+    <button class="leave" onclick="window.close(); window.location.href='about:blank';">我未滿18歲，離開</button>
   </div>
 </div>
 
@@ -350,7 +371,9 @@ h3 {
   <div class="hero">
     <img src="首頁圖片.png" alt="首頁" style="width:100%; max-width:640px;">
     <h1>沈燿 × 陸星落<br>《宿敵同居九十日》</h1>
-    <p class="quote">「我一直在想，那幅掛在展場最暗角落的《缺口》，究竟是裂開的牆面，還是我們始終無法癒合的靈魂。」</p>
+    <div class="quote-box">
+      <p class="quote">「我一直在想，那幅掛在展場最暗角落的《缺口》，究竟是裂開的牆面，還是我們始終無法癒合的靈魂。」</p>
+    </div>
   </div>
 
   <section id="intro">
