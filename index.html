@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沈燿 × 陸星落《宿敵同居九十日》</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f5f0;
+  --text: #2c2c2c;
+  --muted: #6b6560;
+  --accent: #8b7355;
+  --line: #e0d9d0;
+  --card: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: #3a3a3a;
+  background-image: url('網站背景圖.png');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 720px auto;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  line-height: 1.85;
+  font-size: 17px;
+}
+.nav {
+  position: sticky;
+  top: 0;
+  background: rgba(248, 245, 240, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 1rem;
+  text-align: center;
+  z-index: 100;
+}
+.nav button {
+  margin: 0.3rem 0.4rem;
+  padding: 0.45rem 1rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+.nav button:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+.hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.hero img {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  display: block;
+  margin: 0 auto 1.5rem;
+}
+h1 {
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin: 0 0 1rem;
+  letter-spacing: 0.05em;
+}
+.quote {
+  font-style: italic;
+  color: var(--muted);
+  margin: 1.5rem 0 0;
+  font-size: 1.05rem;
+}
+section {
+  margin-bottom: 4.5rem;
+}
+h2 {
+  font-size: 1.45rem;
+  font-weight: 500;
+  text-align: center;
+  margin: 0 0 2rem;
+  position: relative;
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+  margin: 0.8rem auto 0;
+}
+h3 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin: 2rem 0 0.8rem;
+}
+.char-image {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  display: block;
+  margin: 1rem auto 1.5rem;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 300px);
+  gap: 1.5rem;
+  margin: 1.5rem auto 0;
+  justify-content: center;
+}
+.gallery-item {
+  width: 300px;
+  height: 300px;
+  background: #eeeae4;
+  border: 1px solid #e0d9d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Lightbox */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+#lightbox.active {
+  display: flex;
+}
+#lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+#lightbox .close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  line-height: 1;
+}
+/* 時間軸 */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  margin-top: 1rem;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.8rem;
+  padding-bottom: 0.5rem;
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.75rem;
+  top: 0.55rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+.timeline-date {
+  font-weight: 500;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+.warning {
+  background: #3a3a3a;
+  color: #ffffff;
+  border: 1px solid #555;
+  padding: 1.8rem;
+  border-radius: 4px;
+  text-align: center;
+}
+.warning strong {
+  color: #ffffff;
+}
+/* 年齡確認遮罩 */
+#age-gate {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 44, 44, 0.92);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f8f5f0;
+  text-align: center;
+  padding: 2rem;
+}
+#age-gate .box {
+  max-width: 420px;
+}
+#age-gate button {
+  margin-top: 1.5rem;
+  padding: 0.7rem 2rem;
+  background: #f8f5f0;
+  color: #2c2c2c;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+}
+/* 回頂部按鈕（底部） */
+.back-to-top {
+  text-align: center;
+  margin: 3rem 0 1rem;
+}
+.back-to-top button {
+  padding: 0.6rem 1.8rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+.back-to-top button:hover {
+  background: var(--accent);
+  color: white;
+}
+/* 手機優化 */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .nav {
+    padding: 0.6rem 0.5rem;
+  }
+  .nav button {
+    margin: 0.2rem 0.25rem;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+  }
+  .container {
+    padding: 1.8rem 1rem 4rem;
+  }
+  h1 { font-size: 1.45rem; }
+  h2 { font-size: 1.3rem; }
+  .quote { font-size: 1rem; }
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 300px));
+    gap: 0.75rem;
+    justify-content: center;
+  }
+  .gallery-item {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .timeline {
+    padding-left: 1.6rem;
+  }
+  .timeline-item::before {
+    left: -1.45rem;
+  }
+  #lightbox .close {
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.8rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="age-gate">
+  <div class="box">
+    <h2 style="color:#f8f5f0; margin-bottom:1rem;">閱覽前的注意事項</h2>
+    <p>本網站內容包含同性親密關係、性行為、自殺與自傷行為描寫。<br>請確認您已滿 18 歲再繼續閱讀。</p>
+    <button onclick="document.getElementById('age-gate').style.display='none'">我已滿 18 歲，繼續</button>
+  </div>
+</div>
+
+<nav class="nav">
+  <button onclick="window.scrollTo({top:0, behavior:'smooth'})">回頂部</button>
+  <button onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'})">楔子</button>
+  <button onclick="document.getElementById('warning').scrollIntoView({behavior:'smooth'})">注意事項</button>
+  <button onclick="document.getElementById('characters').scrollIntoView({behavior:'smooth'})">角色介紹</button>
+  <button onclick="document.getElementById('outline').scrollIntoView({behavior:'smooth'})">故事大綱</button>
+  <button onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})">時間軸</button>
+  <button onclick="document.getElementById('summary').scrollIntoView({behavior:'smooth'})">總結</button>
+  <button onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">藝廊</button>
+</nav>
+
+<div class="container">
+
+  <div class="hero">
+    <img src="首頁圖片.png" alt="首頁" style="width:100%; max-width:640px;">
+    <h1>沈燿 × 陸星落<br>《宿敵同居九十日》</h1>
+    <p class="quote">「我一直在想，那幅掛在展場最暗角落的《缺口》，<br>究竟是裂開的牆面，還是我們始終無法癒合的靈魂。」</p>
+  </div>
+
+  <section id="intro">
+    <h2>楔子</h2>
+    <p>大學四年，他們輪流占據第一與第二的位置，是全系公認、水火不容的死對頭。</p>
+    <p>畢業後各奔前程，只在競圖場合偶爾碰面，每次都免不了互相嘲諷。直到一件破十億的文創園區標案，把兩人重新鎖進同一間河岸公寓：開放式客廳、半透明的浴室、只隔一道薄牆的兩間臥室。九十天，不得退出，違約金足以賠上整個事務所的未來。</p>
+    <p>陸星落，霆域集團繼承人，西裝永遠筆挺，冷靜、精準、無懈可擊。<br>沈燿，以暗黑浪漫聞名的設計鬼才，嘴賤、懶散，笑起來帶著酒窩，彷彿世上沒有什麼值得他認真。</p>
+    <p>三天試用期，三個要求，一場誰先失控誰就輸的賭局。他們都以為，這只是另一場勝負。</p>
+    <p>直到陸星落在沈燿的草稿裡，看見一個神似自己的背影。<br>直到沈燿發現，那個永遠高高在上的對手，眼神深處像是曾被誰狠狠傷害過。</p>
+    <p>霆域光鮮的門面之後，藏著什麼？那雙帶笑的狐狸眼背後，又瞞著多少祕密？</p>
+    <p>標案只用了四十六天便完成。真正難以完工的，是兩個人之間那道「缺口」。</p>
+    <p>當愛與佔有只有一線之隔，誰會先越過那不可跨越之線？</p>
+  </section>
+
+  <section id="warning">
+    <h2>閱覽前的注意事項</h2>
+    <div class="warning">
+      <p>敬啟者：</p>
+      <p>這裡為《宿敵同居九十日》相關故事的介紹網站。</p>
+      <p>故事內容包含同性親密關係、性行為、自殺自傷行為描寫，<br>請確認自身已滿18歲之後再繼續閱讀。</p>
+      <p>網站內容未經同意，請勿使用、轉載。</p>
+    </div>
+  </section>
+
+  <section id="characters">
+    <h2>角色介紹</h2>
+
+    <h3>陸星落</h3>
+    <img src="陸星落角色介紹.png" alt="陸星落" class="char-image">
+    <p><strong>姓名：</strong>陸星落</p>
+    <p><strong>年齡／生日：</strong>24歲，生日8月1日（獅子座）。</p>
+    <p><strong>外貌：</strong>170 公分；黑色長髮，工作時偶爾綁成馬尾、深棕色眼睛、膚色偏白、清秀中性。<br>慣穿黑／白襯衫、深藍牛仔褲、牛津鞋；正式場合為西裝，重要日子穿白西裝配黑襯衫。</p>
+    <p><strong>職業與背景：</strong>霆域集團繼承人，兼任霆域建築事務所首席設計師，也是業界最年輕的首席設計師之一；作品長期圍繞「缺口」為主題。</p>
+    <p><strong>性格：</strong>敏感、觀察力強；偏好少數人的深度交流；起初拘謹矜持，熟悉後轉為健談大膽；偶爾冒出犀利或奇怪的想法；愛思考感情、命運、孤獨與心理學。</p>
+    <p><strong>喜惡與習慣：</strong>喜歡愛吃甜食、加糖的拿鐵、浪漫的約定；討厭苦的食物與辛香調味料（蔥薑蒜香菜）；怕黑。</p>
+    <p><strong>家庭：</strong>生父於他18歲時過世，母親陳淑惠改嫁陸雲霆；妹妹為陸星子。</p>
+
+    <h3>沈燿</h3>
+    <img src="沈燿角色介紹.png" alt="沈燿" class="char-image">
+    <p><strong>姓名：</strong>沈燿</p>
+    <p><strong>年齡／生日：</strong>24歲，生日6月9日（雙子座）。</p>
+    <p><strong>外貌：</strong>182 公分；深黑微亂的波浪短髮、細長上挑的狐狸眼、笑起來有壞壞的酒窩；肩寬腰窄、肌肉線條明顯、皮膚白。<br>常穿寬鬆黑 T 與破洞牛仔褲。</p>
+    <p><strong>職業與背景：</strong>國際知名空間概念設計師，兼任獨立遊戲美術總監；作品以「暗黑浪漫」風格聞名。</p>
+    <p><strong>性格：</strong>表面玩世不恭、嘴賤、愛嘲諷（尤其針對陸星落）；實際重情重義、敏感、怕孤獨；對喜歡的人會變得非常黏人又霸道。</p>
+    <p><strong>喜惡與習慣：</strong>夜貓子、愛熬夜畫稿；紅酒與黑咖啡；愛吃辣與宵夜；壓力大時到陽台抽菸；愛聽獨立音樂。</p>
+    <p><strong>家庭：</strong>單親，母親在他16歲時早逝。</p>
+  </section>
+
+  <section id="outline">
+    <h2>故事大綱</h2>
+    <h3>第一章　宿敵同居</h3>
+    <p>陸星落與沈燿在青埔河岸公寓重逢，立下三天試用期與「三個要求」的賭注。標案進度一路狂飆，同時，沈燿以支配遊戲取得陸星落的時間。5/10，甲方同意提前結案，陸星落提議「各過各的」，沈燿崩潰；陸星落回頭安慰，兩人休戰並完成交件。</p>
+    <h3>第二章　越界與崩潰</h3>
+    <p>標案結案當晚，兩人跨越界線，發生了性行為。海邊的告白落空、項圈的遞出被拒，導致陸星落陷入憂鬱，被送入精神科住院。這一章是整部作品的第一個轉折：標案線結束，關係線的代價開始顯現。</p>
+    <h3>第三章　和解與訂婚</h3>
+    <p>同居期滿，陸星落想離開，沈燿下跪求「彌補」。他們以披薩與電影重建日常，進入熱戀；7/5，陸星落取出對戒求婚，兩人約定以沈燿的素描展兼作婚禮。</p>
+    <h3>第四章　家變與入院</h3>
+    <p>陸星落吐露繼父的虐待與性侵，並回到陸星落家與母親決裂。壓力下，他獨自離開、寫下計畫書，最終被送醫；沈燿被帶往警局，隨後在梁靜萱律師協助下脫身，開始對霆域集團展開調查。陸星落住院三週，期間沈燿被禁止探視。</p>
+    <h3>第五章　囚禁共生</h3>
+    <p>陸星落出院後主動提出以項圈與鏈條換取安心，沈燿將他帶到山中的獨棟工作室，滿牆都是他的肖像。這一章以日復一日的「畫圖、做愛、等待」為節奏，雙方都在共生中慢慢耗損。10/28 沈燿帶他到海邊「放風」，陸星落發現陸星落雲霆已公開指控沈燿綁架。</p>
+    <h3>第六章　追兵、綁架與獲救</h3>
+    <p>警車包圍工作室，沈燿坦承身為黑暗商業帝國繼承人的另一面，陸星落恐懼昏厥。出院後他被繼父的人綁上渡輪，成為威脅沈燿的人質；沈燿孤身赴約，以身相護，由靜萱姐的人馬救出兩人。這是全篇動作與情感強度最高的段落。</p>
+    <h3>第七章　平靜與終局</h3>
+    <p>兩個多月的平靜之後，故事進入逐日慢鏡：約會、烏來、分房、監視器。1/20 沈燿在醋意中失控，陸星落被觸發創傷，山區暴雨中被空運送醫。1/21 他得知妹妹仍在世，並完整說出自己的過去；1/22 兩人出院、重回母校，沈燿為他戴上戒指。當天午後，在大學時代的舊工作室，陸星落以一堂「知情同意」的課作為最後一個儀式，說出「我愛你，永別了」，結束自己的生命。</p>
+  </section>
+
+  <section id="timeline">
+    <h2>重大事件時間軸</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2028/04/01　Day 1</div>
+        <p>陸星落抵達青埔河岸公寓。雙方在玄關口頭交鋒；陸星落拋出「三天試用期」：三天內若感到對方不配合，第四天退案。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">04/02　Day 2</div>
+        <p>首份設計稿與紅筆改稿。陸星落冷處理，沈燿失控將其抵牆，事後獨自在陽台抽菸。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">04/04　Day 4</div>
+        <p>三天期滿，陸星落承認沈燿是「人材」，提出「提前完工可答應三個要求」；沈燿加碼要求主創署名排在前。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">04/14–04/29　Day 14–29</div>
+        <p>高效冷戰期：以訊息溝通，進度由 25% 升至 85%。沈燿行使第一個要求：「到提交為止完全屬於我」，陸星落答應。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">05/10　Day 40</div>
+        <p>甲方同意提前結案，陸星落提議結束後「各過各的」。沈燿崩潰落淚，陸星落折返安慰，問他「願不願意相信自己值得被愛」。兩人休戰。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">05/11–05/16　Day 41–46</div>
+        <p>休戰五日，標案完成交件（進度 100%）。陽台上陸星落追問「選擇」，沈燿答「願意試試看」；陸星落單方面以「親愛的」確立名分。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">05/16 夜–05/17　Day 46–47</div>
+        <p>兩人首次親密。翌日兜風至觀音海岸，陸星落在海邊痛哭、問「你愛我嗎」，沈燿沒有回答。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">05/18　Day 48</div>
+        <p>陸星落以「全射進來就當你承認愛我」為賭注；事後沈燿陷入愧疚。陸星落取出項圈，沈燿驚懼要他取下，陸星落再度受傷，躲了他一週。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">05/25　Day 55</div>
+        <p>陸星落陷入重度憂鬱傾向，傳訊「放過我」。沈燿撞破房門，陸星落崩潰並要求就醫。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">05/25–06/15</div>
+        <p>精神科住院（診斷：重鬱症與創傷後壓力症候群）。沈燿在走廊處理工作、日夜守候；陸星落出院後以空洞的「好」回應一切。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">07/02　Day 92</div>
+        <p>同居期滿。陸星落說想回家，沈燿跪地請求「彌補」，陸星落答：這是最後一次，「我沒有那麼多真心可以糟蹋」。和解，披薩與《環太平洋》之夜。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">07/03–07/04</div>
+        <p>熱戀期。陸星落在逛街時提議刺上沈燿的名字；沈燿坦承大學時偷畫與對他的著迷（含系展作品〈缺口〉）。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">07/05　Day 95</div>
+        <p>陸星落取出銀對戒求婚，沈燿稱自己「等了整整七年」；兩人約定以沈燿的素描展兼作婚禮。晚間浴室裡，陸星落首度說出被繼父虐待與性侵的過往。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">07/06　Day 96</div>
+        <p>回板橋陸星落家與母親陳淑惠對質、決裂，兩人逃出。陸星落提出三點計畫（記者會、官司、新生活），沈燿聯絡梁靜萱律師。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">07/06 午後</div>
+        <p>陸星落獨自離開，在中壢旅館寫下計畫書；沈燿追蹤趕到，陸星落在螢幕上放出自己遭受虐待的影像。陸星落隨後因自傷行為被送醫，沈燿被帶往警局。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">07/11–07/28</div>
+        <p>陸星落住院三週（桃園聖功醫院）。沈燿獲梁律師團救出，暗中調查霆域集團。病房內陸星落打翻水果刀並劃傷手臂，醫護團隊要求沈暫停探視；陸星落開始畫沈燿的側臉；7/28 出院。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">07/29–07/30</div>
+        <p>陸星落將素描簿與戒指放在沈燿房門外；陸星落出走（由大學同學謝志偉接應）、擬定第二份計畫，返家談判：救出妹妹、與陸星落家斷絕關係。陸星落主動提出項圈／鏈條。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">07/30–09/15</div>
+        <p>在日料店內，主從遊戲深化；沈燿載陸星落至「山區獨棟工作室」，牆面貼滿陸星落的肖像。囚禁生活開始。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">09/15–10/27</div>
+        <p>沈燿越來越晚回家，陸星落獨處山中、情緒下滑；沈燿酒後返家自責。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">10/28</div>
+        <p>沈燿帶陸星落下山「放風」至觀音海岸，陸星落再度在海邊喊出愛。歸途陸星落發現陸星落雲霆開記者會指控沈綁架，妹妹被母親帶出國。陸星落質問「你到底是誰」。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">10/29</div>
+        <p>警車包圍山中工作室，門外傳來槍聲；沈燿事後坦承自己是黑暗商業帝國的繼承人，並說明靜萱姐與「第二方案」。陸星落恐懼、昏厥，送醫吊點滴兩天。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">10/31</div>
+        <p>陸星落出院搭計程車離開，司機是陸星落雲霆的人；陸星落被迷昏載上渡輪，遭拍攝並被用來威脅沈燿。沈燿脫身後孤身赴約，以身相護、肩胛被擦傷；靜萱姐人馬救下兩人。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">11/01</div>
+        <p>山中工作室醒來，陸星落見沈燿手腕上的手銬傷。「我們去建造一個新的家」；決定在小琉球辦婚禮（2029/08/05）並搬遷事務所。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2029/01/15–01/17</div>
+        <p>兩個多月的平靜期。共同接案、夢回大學畫室；1/17 討論並約定安全詞「缺口」。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">01/18–01/19</div>
+        <p>烏來溫泉旅館之旅；回山中後陸星落因工作要求分房睡，沈燿以監視器 App 守看；雙方約定每日性交次數上限。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">01/20</div>
+        <p>陸星落設計表演性質的性愛遊戲；沈燿醋意失控，陸星落被觸發創傷，說出「像我繼父那樣」後昏倒，未及說出安全詞。山區暴雨、低體溫，搜救隊以直升機送醫。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">01/21</div>
+        <p>加護病房走廊守候；陸星落醒來見到妹妹陸星落星子仍在世，得知沈燿一直隱瞞，甩他一巴掌；其後完整自述繼父史。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">01/22 上午至午後</div>
+        <p>出院、甜點店（提拉米蘇、阿芙佳朵、焦糖瑪奇朵）；回山中工作室「浪漫課作業」（儀式感、承諾、真心），沈燿為陸星落戴上婚戒；午後赴母校台藝大，互述大學往事（外套、蘇打冰棒）。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">01/22　13:40–14:02</div>
+        <p>在舊工作室進行「老師／學生」角色扮演，陸星落講授支配、服從與「知情同意」；其後喊停，說「我愛你，永別了」，自戕。沈燿呼喊安全詞「缺口」已無作用，陸星落在其懷中失去生命跡象。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>總結</h2>
+    <p>兩位大學時代的宿敵，為一件標案被迫同居九十天；標案完成後，他們卻發現真正需要「完工」的，是各自的創傷與彼此的愛。當愛與控制、保護與囚禁無法分開時，其中一人選擇以最徹底的方式離場。</p>
+  </section>
+
+  <section id="gallery">
+    <h2>藝廊</h2>
+    <p style="text-align:center; color:var(--muted);">點擊圖片可放大檢視</p>
+    <div class="gallery">
+      <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="你的圖片1.png" alt="藝廊圖片">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="你的圖片2.png" alt="藝廊圖片">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="你的圖片3.png" alt="藝廊圖片">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="你的圖片4.png" alt="藝廊圖片">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="你的圖片5.png" alt="藝廊圖片">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+        <img src="你的圖片6.png" alt="藝廊圖片">
+      </div>
+    </div>
+  </section>
+
+  <div class="back-to-top">
+    <button onclick="window.scrollTo({top:0, behavior:'smooth'})">回頂部</button>
+  </div>
+
+</div>
+
+<!-- Lightbox 放大檢視 -->
+<div id="lightbox" onclick="closeLightbox()">
+  <button class="close" onclick="closeLightbox()">×</button>
+  <img id="lightbox-img" src="" alt="放大圖片">
+</div>
+
+<script>
+function openLightbox(src) {
+  if (!src) return;
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('active');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.getElementById('lightbox-img').src = '';
+}
+// 讓鍵盤 ESC 也能關閉
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+
+</body>
+</html>
