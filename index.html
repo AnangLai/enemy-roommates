@@ -24,11 +24,27 @@ body {
   background-repeat: no-repeat;
   background-position: center top;
   background-size: 720px auto;
-  background-attachment: fixed;
   color: var(--text);
   font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   line-height: 1.85;
   font-size: 17px;
+  position: relative;
+  z-index: 0;
+}
+/* 用偽元素做固定背景，相容 iOS */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('網站背景圖.png');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 720px auto;
+  z-index: -1;
+  pointer-events: none;
 }
 .nav {
   position: sticky;
